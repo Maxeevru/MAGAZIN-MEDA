@@ -1,9 +1,15 @@
 # База данных "Медовый магазин"
+
 Этот проект был создан для статьи на Habr про ошибку с типами данных в MySQL.
+
 ## Ошибка 
+
 В таблице 'transactions' поле 'price_per_unit' имеет тип 'Int'. Из-за этого цена с копейками округляется вверх. 
+
 Например: '250.50' превращается в '251'.
+
 ## Кака исправить 
+
 CREATE TABLE transactions (
     id INT AUTO_INCREMENT PRIMARY KEY,
     product_id INT NOT NULL,
