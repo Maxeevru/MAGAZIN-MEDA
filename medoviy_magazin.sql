@@ -4,21 +4,18 @@ CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
     role ENUM('admin', 'manager', 'cashier') DEFAULT 'cashier',
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-);
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE products (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE,
     purchase_price DECIMAL(10,2) NOT NULL,
     sale_price DECIMAL(10,2) NOT NULL,
-    stock_quantity INT NOT NULL DEFAULT 0
-);
+    stock_quantity INT NOT NULL DEFAULT 0);
 CREATE TABLE suppliers (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     phone VARCHAR(20),
-    email VARCHAR(100)
-);
+    email VARCHAR(100));
 CREATE TABLE transactions (
     id INT AUTO_INCREMENT PRIMARY KEY,
     product_id INT NOT NULL,
@@ -27,15 +24,13 @@ CREATE TABLE transactions (
     price_per_unit INT NOT NULL,
     sale_date DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-);
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE);
 CREATE TABLE monthly_report (
     id INT AUTO_INCREMENT PRIMARY KEY,
     report_month DATE NOT NULL UNIQUE,
     total_revenue DECIMAL(10,2) DEFAULT 0,
     total_profit DECIMAL(10,2) DEFAULT 0,
-    total_orders INT DEFAULT 0
-);
+    total_orders INT DEFAULT 0);
 INSERT INTO users (full_name, role) VALUES
 ('Михаил Потапович', 'admin'),
 ('Заяц Косой', 'cashier'),
